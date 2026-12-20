@@ -1,0 +1,12 @@
+### Worktree cleanup
+
+1. **Snapshot and audit.** Record `df -h /`, then run `bash <forge skill dir>/scripts/worktree-audit.sh [-b <base ref>] <repo path>` once per repo (Build the Lever). Without `-b` it checks merge state against `origin/HEAD`, the repo's default branch. Pass `-b` when PRs merge into another branch. It reads paths from `git worktree list`, never hand-typed, so a worktree under `.cursor/worktrees/` is not missed. It classifies each worktree by size, age, merge state, uncommitted work, PR state, and the newest chat that touched it, then suggests a bucket. The transcript scan is slow, so run it in the background.
+2. **The bucket is advice, not permission.** The pinned and active chats are the real artifact (Prove It Works). Ask the user for that set and cross-check every candidate. The pinned set wins over a `safe` bucket.
+3. **Verify usage before deleting.** For every `verify-recent-chat` row, or anything you doubt, fan subagents out to read the transcripts and report whether the chat is pinned or ongoing and which worktrees it touches (Guard the Context Window: transcripts are bulk). A pinned chat can spawn arena and repro trees in sibling worktrees through background subagents, and those are in use even when their names never reach the sidebar.
+4. **Pause on irreversible loss.** `wip:N` is N tracked uncommitted edits. Show the diff and get the user's decision first: a clean worktree is recoverable from its branch, uncommitted work is not. `scratch:N` is untracked throwaway, safe to drop, but name the files. Clean, merged, and not in use proceeds. `wip` and in use pause.
+5. **Prune the confirmed set.** Per path, `git worktree remove --force <path>`. If the dir survives on ignored build artifacts (`node_modules`, `dist`, `.nx`), `rm -rf` it, then `git worktree prune`. Branch refs survive, so no commits are lost. Confirm with `df -h /` and re-list.
+6. **Other reclaimers, only when asked.** The package manager's store (such as `pnpm store prune`), the build tool's cache, Playwright browsers no longer in use. Clear only caches the user has not said to keep.
+
+This is the one playbook that deletes the user's state with no code review to catch a slip, so the gates above are the review.
+
+**Reply:** `df -h /` before and after with the space reclaimed, the worktrees pruned, and a one-line reason for each one held back (in use by which chat, or uncommitted work).

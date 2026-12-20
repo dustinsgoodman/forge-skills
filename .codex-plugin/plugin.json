@@ -1,0 +1,26 @@
+{
+  "name": "forge",
+  "version": "1.0.0",
+  "description": "Forge takes one task from your tracker to a validated, reviewed PR. Playbooks, principles, verification through validate-change, review requests, and the rules that go with them.",
+  "author": {
+    "name": "Dustin Goodman"
+  },
+  "homepage": "https://github.com/dustinsgoodman/forge-skills",
+  "repository": "https://github.com/dustinsgoodman/forge-skills",
+  "license": "MIT",
+  "keywords": [
+    "forge",
+    "pstack",
+    "workflow",
+    "verification",
+    "subagents"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/rules-context.json",
+  "interface": {
+    "displayName": "Forge",
+    "shortDescription": "One task in, a validated, reviewed PR out.",
+    "developerName": "Dustin Goodman",
+    "category": "Coding"
+  }
+}

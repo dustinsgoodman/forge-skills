@@ -1,0 +1,48 @@
+diff --git a/libs/board/src/card-drag.service.ts b/libs/board/src/card-drag.service.ts
+index 3a1f2c0..8d44b19 100644
+--- a/libs/board/src/card-drag.service.ts
++++ b/libs/board/src/card-drag.service.ts
+@@ -1,8 +1,8 @@
+ import { Injectable } from '@angular/core';
+ import { BehaviorSubject } from 'rxjs';
+ 
+-@Injectable()
++@Injectable({ providedIn: 'root' })
+ export class CardDragService {
+   private readonly dragging$ = new BehaviorSubject<string | null>(null);
+ 
+   start(cardId: string): void {
+diff --git a/libs/board/src/board-column.component.ts b/libs/board/src/board-column.component.ts
+index 51c0e7a..b2a9d63 100644
+--- a/libs/board/src/board-column.component.ts
++++ b/libs/board/src/board-column.component.ts
+@@ -1,15 +1,13 @@
+ import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
+ import { CardDragService } from './card-drag.service';
+ 
+ @Component({
+   selector: 'app-board-column',
+   templateUrl: './board-column.component.html',
+   changeDetection: ChangeDetectionStrategy.OnPush,
+-  providers: [CardDragService],
+ })
+ export class BoardColumnComponent {
+   @Input({ required: true }) columnId!: string;
+ 
+   private readonly drag = inject(CardDragService);
+diff --git a/libs/board/src/card-drag.service.spec.ts b/libs/board/src/card-drag.service.spec.ts
+index 0b7e9d2..c61f4aa 100644
+--- a/libs/board/src/card-drag.service.spec.ts
++++ b/libs/board/src/card-drag.service.spec.ts
+@@ -4,12 +4,10 @@ import { CardDragService } from './card-drag.service';
+ describe('CardDragService', () => {
+   let service: CardDragService;
+ 
+   beforeEach(() => {
+-    TestBed.configureTestingModule({ providers: [CardDragService] });
+-    service = TestBed.get(CardDragService);
++    service = TestBed.inject(CardDragService);
+   });
+ 
+   it('tracks the dragged card', () => {
+     service.start('card-1');

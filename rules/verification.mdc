@@ -1,0 +1,13 @@
+---
+description: Test logins, environments, and secret handling when checking a change on its real surface
+alwaysApply: true
+---
+
+## Verification
+
+- Prove a change where its users would see it: a real browser, a real request, a real command. Passing unit tests is not that proof. To validate a change, use the `validate-change` skill.
+- A check that did not run is "not run", with the reason, never "passed".
+- Log in only with the test accounts the repo's settings or docs name (Test user variables in forge's `user-config.md`). Never with the user's own account or a customer's.
+- Log in once per run per user, and reuse the saved session for the browser and the API. Do not retry a refused login, and do not swap in another user: report every check that needed it as "not run".
+- Change data only in your own test data. Never run a check against production unless the user says so in this chat, and then only read.
+- Never print a secret, token, or cookie, or any part of one: no value, length, prefix, or bytes. To check that a secret is set, print only set or unset: `[ -n "${NAME:+x}" ] && echo set || echo unset`.

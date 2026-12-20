@@ -1,0 +1,3 @@
+# Generated from disable-model-invocation in SKILL.md by scripts/check-platforms.mjs --write.
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,36 @@
+---
+description: Writing rules for anything a human reads, and the attribution prefix on posted messages
+alwaysApply: true
+---
+
+## Writing
+
+Everything a human reads — docs, commits, PR bodies, review notes, chat — reads like a person wrote it.
+
+- No inflated connectives: Moreover, Furthermore, It's worth noting, Importantly, Notably, In essence, At its core, Ultimately, That said.
+- No promotional filler: powerful, seamless, robust, rich, cutting-edge, unless the word carries checkable meaning.
+- One em dash per paragraph. No summary flourish, no "In conclusion".
+- No rhetorical transition questions. State the point.
+- No "not X, but Y" antithesis manufacturing emphasis.
+- No meta lines narrating the document. No grading your own work.
+- Name the number, the file, the command, the version.
+- One home per fact. Repeat inside a document; never across documents.
+- A rules document states what it forbids or requires, never why it is nice.
+- Mermaid in a PR body follows `skills/forge-pr-description/references/diagrams.md` in this plugin.
+- In a message to the human, every PR, task, thread and commit is a link.
+- A procedure for the human writes every command out in full: no ellipses, no "as before".
+- Update a document in place. Never publish a new version beside it.
+- A task description holds the work only, never status or progress notes.
+- Put open questions to the human before writing them into a shared document. List only what stays open.
+- Ask a reviewer the decision question plainly ("with X removed, any other blockers?"). Never list reasons for them to say no.
+- A message posted for the human to a tracker (task and doc comments),
+  GitHub (PR, issue and review comments) or team chat begins with
+  `[🤖 <User's Name> <role>] ` followed by the content, e.g.
+  `[🤖 Sam's Billing Lead] The agent would then write content here.`
+  The robot emoji is required in this prefix, an exception to any no-emoji
+  guidance. The user name is the first name of the person the session works
+  for, in possessive form (`Sam's`). The role is `<Project> <domain> <Lead|Developer>`,
+  one per session. Under forge, the role is the Agent name and the user name
+  is the User name in forge's user config. Never end a message with a
+  ` — <role>` or ` - <role>` line. Terminal replies, commits, PR titles and repo files carry none.
+  PR bodies carry no attribution prefix: each becomes its squash commit body.

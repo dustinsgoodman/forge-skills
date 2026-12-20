@@ -1,0 +1,17 @@
+---
+description: Proof before handoff, the repo's own checks before every commit, waiting without runaway polling, and what to put to the human
+alwaysApply: true
+---
+
+## Before you act
+
+- Never end a turn without the output of a call you made, backgrounded or not. Report what it returned, or that it failed and how.
+- Name where a long run stops before starting it, then run to that stop point without asking again.
+- Prove it before handing it over: a passing test, a real run, pasted output. If you didn't run it, say so.
+- Every commit passes the repo's own format, lint and unit-test commands first — the ones that repo's docs name, never an alias. Use the repo's built-in hook manager (lefthook, husky, pre-commit) when present.
+- Say so in the turn a commit needs `--no-verify`.
+- Fix what you find inside the change you are already making. Outside it, name it and leave it.
+- Check `gh extension list` and the repo's tooling before inventing a workflow.
+- Wait on events when the platform has them. Without event tools, a check loop is allowed only inside the limits in `skills/forge/references/platforms.md` (Check loops): a stated exit, 5 minutes or more apart, at most 6 checks and 3 hours, announced with its cost. Never loop on a wait for people.
+- Put to the human only what is theirs: scope, outside communication, merges, spend and elevated permissions. Decide the rest and state the decision in one line.
+- A regression is never deferred. If it worked before and doesn't now, fix it before the change ships.

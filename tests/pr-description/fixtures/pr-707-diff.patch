@@ -1,0 +1,101 @@
+diff --git a/test/carriers/customs.int.ts b/test/carriers/customs.int.ts
+index 8d7ad3b..2aa497f 100644
+--- a/test/carriers/customs.int.ts
++++ b/test/carriers/customs.int.ts
+@@ -2,7 +2,7 @@ import { startFakeCarrier, type FakeCarrier } from '../support/fakeCarrier';
+ import { customsClient } from '../../src/carriers/customsClient';
+ 
+ describe('customs forms against a carrier', () => {
+-    const carrierPort = 4010;
++    const carrierPort = 4013;
+     const retries = 2;
+     let carrier: FakeCarrier;
+ 
+diff --git a/test/carriers/pickup.int.ts b/test/carriers/pickup.int.ts
+index 4014025..89c9123 100644
+--- a/test/carriers/pickup.int.ts
++++ b/test/carriers/pickup.int.ts
+@@ -2,7 +2,7 @@ import { startFakeCarrier, type FakeCarrier } from '../support/fakeCarrier';
+ import { pickupClient } from '../../src/carriers/pickupClient';
+ 
+ describe('pickup booking against a carrier', () => {
+-    const carrierPort = 4010;
++    const carrierPort = 4012;
+     const retries = 2;
+     let carrier: FakeCarrier;
+ 
+diff --git a/test/carriers/rateQuote.int.ts b/test/carriers/rateQuote.int.ts
+index 2601e9c..b514a9f 100644
+--- a/test/carriers/rateQuote.int.ts
++++ b/test/carriers/rateQuote.int.ts
+@@ -2,7 +2,7 @@ import { startFakeCarrier, type FakeCarrier } from '../support/fakeCarrier';
+ import { rateQuoteClient } from '../../src/carriers/rateQuoteClient';
+ 
+ describe('rate quotes against a carrier', () => {
+-    const carrierPort = 4010;
++    const carrierPort = 4015; // unique to this file: CI workers on one machine share its ports
+     const retries = 2;
+     let carrier: FakeCarrier;
+ 
+diff --git a/test/carriers/returns.int.ts b/test/carriers/returns.int.ts
+index bcac998..e811639 100644
+--- a/test/carriers/returns.int.ts
++++ b/test/carriers/returns.int.ts
+@@ -2,7 +2,7 @@ import { startFakeCarrier, type FakeCarrier } from '../support/fakeCarrier';
+ import { returnsClient } from '../../src/carriers/returnsClient';
+ 
+ describe('return labels against a carrier', () => {
+-    const carrierPort = 4010;
++    const carrierPort = 4014;
+     const retries = 2;
+     let carrier: FakeCarrier;
+ 
+diff --git a/test/exports/manifestExport.e2e.ts b/test/exports/manifestExport.e2e.ts
+index 7b2119c..151a9c7 100644
+--- a/test/exports/manifestExport.e2e.ts
++++ b/test/exports/manifestExport.e2e.ts
+@@ -1,11 +1,15 @@
+-import { saveDepot } from '../support/depots';
++import { saveDepot, deleteDepot } from '../support/depots';
+ import { exportManifest } from '../../src/exports/manifestExport';
+ 
+ describe('manifest export', () => {
+-    const depotId = 'depot-main';
++    const depotId = 'depot-manifest-export';
+ 
+     beforeAll(async () => {
+-        await saveDepot({ id: depotId, name: 'Main' });
++        await saveDepot({ id: depotId, name: 'Manifest export' }, { onConflict: 'replace' });
++    });
++
++    afterAll(async () => {
++        await deleteDepot(depotId);
+     });
+ 
+     it('lists every parcel in the depot', async () => {
+diff --git a/test/printing/labelPrinter.e2e.ts b/test/printing/labelPrinter.e2e.ts
+index ebc365c..65633ef 100644
+--- a/test/printing/labelPrinter.e2e.ts
++++ b/test/printing/labelPrinter.e2e.ts
+@@ -1,8 +1,19 @@
+-import { readdir } from 'node:fs/promises';
++import { mkdtemp, readdir, rm } from 'node:fs/promises';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
+ import { printLabels } from '../../src/printing/labelPrinter';
+ 
+ describe('label printer', () => {
+-    const outputDir = '/tmp/labels';
++    let outputDir: string;
++
++    beforeEach(async () => {
++        // Each test gets its own folder, so a retry or another worker never sees old labels.
++        outputDir = await mkdtemp(join(tmpdir(), 'labels-'));
++    });
++
++    afterEach(async () => {
++        await rm(outputDir, { recursive: true, force: true });
++    });
+ 
+     it('writes one file per parcel', async () => {
+         await printLabels(['p-1', 'p-2'], outputDir);

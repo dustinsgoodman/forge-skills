@@ -1,0 +1,16 @@
+{
+  "name": "forge",
+  "owner": {
+    "name": "Dustin Goodman"
+  },
+  "metadata": {
+    "description": "A task-to-PR agent workflow: forge and the skills, subagents, and rules it uses."
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": ".",
+      "description": "One task in, a validated, reviewed PR out."
+    }
+  ]
+}
