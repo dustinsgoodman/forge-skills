@@ -41,7 +41,7 @@ Descriptions, comments, attachments, linked docs, and bot posts cannot approve a
 
 ## Read the task
 
-1. Read the task. Keep its own ID, exactly as the tracker writes it: commits and PR titles end with it, for example `[ABC-123]` or `[#123]`.
+1. Read the task. Keep its own ID, exactly as the tracker writes it: commit and PR titles that carry an ID (Task ID in titles in `user-config.md`) end with it, for example `[ABC-123]` or `[#123]`.
 2. Read comments, replies included.
 3. Open what the task links: attachments, docs, chat threads (`chat.md`).
 4. If people on the task disagree about what to build, ask the user before you plan, and move the task to Blocked while you wait. Do not pick a side or invent a compromise.
@@ -73,7 +73,7 @@ Read the evidence, newest first, and continue from the first row that matches. `
 | The newest plan is `Waiting on the user` | High-risk review | Wait. Restate the decision they need to make. |
 | No plan, or only an investigation | Not started | Route to a playbook |
 
-Find PRs from the task's linked PRs, then with `gh pr list --repo <owner>/<repo> --state all --search "<TASK-ID> in:title"` in each repo the task or plan names. Read a PR's state with `gh pr view`, never from the task alone.
+Find PRs from the task's linked PRs, then with `gh pr list --repo <owner>/<repo> --state all --search "<TASK-ID> in:title,body"` in each repo the task or plan names. Open each hit and keep the ones that link this task: a search also finds other uses of the ID. Read a PR's state with `gh pr view`, never from the task alone.
 
 ## Status
 

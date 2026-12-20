@@ -13,7 +13,7 @@
 5. Write the plan and pass the risk gate (`../references/risk-gate.md`). New behavior behind a flag names the flag in the plan, made the way the repo makes flags (Feature flags capability, `../references/repo-facts.md`).
 6. Run Move the status to In Progress (`../references/task.md`). Delegate code-writing to a fresh builder with the brief from `../references/risk-gate.md`. The scope names file paths, the data shape and its organizing structure per Model the Domain (a state machine over scattered booleans, a table over branching, a typed model over repeated shape assumptions), chosen before the builder writes logic, and the success criteria. Surgical edits. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
 7. Verify through `validate-change`, run by you or a fresh verifier. "Inconclusive" or the wrong surface is not a pass. Flag it.
-8. Order the commits so each one builds and passes on its own (Sequence Verifiable Units). The squash merge collapses them, so this is for review. Work that does not fit one PR is the Multi-PR plan playbook, never a stack.
+8. Order the commits so each one builds and passes on its own (Sequence Verifiable Units). The squash merge collapses them, so this is for review. Work that does not fit one PR is the Multi-PR plan playbook.
 9. If the design is contested, `forge-interrogate` before shipping.
 10. Run **Opening a PR**.
 

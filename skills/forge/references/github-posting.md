@@ -29,6 +29,7 @@ Comments and replies begin with the attribution prefix, per Attribution prefix o
 | --- | --- | --- |
 | Create a PR | `<user gh> pr create --repo <owner>/<repo> --base <base> --head <branch> --title <title> --body-file <file>`, plus `--draft` for a draft | `create_pr`, with `draft` |
 | Edit the title or body | `<user gh> pr edit <url> --title <title> --body-file <file>` | `update_pr` |
+| Change the base | `<user gh> pr edit <url> --base <branch>` | Ask the user, unless the tool's schema takes a base |
 | Mark ready | `<user gh> pr ready <url>` | `update_pr` with `draft: false` |
 | Top-level comment | `<user gh> pr comment <url> --body-file <file>` | `post_comment` with `body` |
 | Reply in a review thread | `<user gh> api --method POST repos/<owner>/<repo>/pulls/<number>/comments/<first comment databaseId>/replies --input <file>`, the file `{"body": "<reply>"}` | `post_comment` with `in_reply_to` |

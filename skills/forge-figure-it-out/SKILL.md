@@ -29,7 +29,7 @@ Decompose into atomic, independently landable units. Sequence the riskiest unkno
 - Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value against new value".
 - For one-way-door design decisions, run `forge-architect`. Skip it for mechanical work whose shape is already concrete (Laziness Protocol).
 - Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (Separate Before Serializing Shared State). Don't over-fan.
-- Cut the work into PRs per `../forge/playbooks/multi-pr-plan.md`: no stacks.
+- Cut the work into PRs per `../forge/playbooks/multi-pr-plan.md`.
 - Write the designed phase list into the plan's Approach (`../forge/references/plan-template.md`) and pass the risk gate (`../forge/references/risk-gate.md`). That plan is what the user reviews.
 
 Then execute the design. Add its steps to the todo list between the Phase C and Phase D entries. Run each under the Phase C loop, and record the trail as each step lands.

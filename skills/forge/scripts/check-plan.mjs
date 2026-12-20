@@ -91,7 +91,7 @@ if (risk) {
 
 const prLines = body('PRs').filter(({ text }) => /^\d+\. /.test(text));
 prLines.forEach(({ text, index }) => {
-  if (!/Opens after: \S/.test(text)) flag(index, 'each PR line needs "Opens after: <none | PR n merges | PR n opens, draft until PR n is deployed>"');
+  if (!/Opens after: \S/.test(text)) flag(index, 'each PR line needs "Opens after: <none | PR n merges | PR n opens, stacked on PR n | PR n opens, draft until PR n is deployed>"');
 });
 const verification = body('Verification');
 if (prLines.length > 1) {
