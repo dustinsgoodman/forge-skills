@@ -1,6 +1,6 @@
 {
   "name": "forge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Forge takes one task from your tracker to a validated, reviewed PR. Playbooks, principles, verification through validate-change, review requests, and the rules that go with them.",
   "author": {
     "name": "Dustin Goodman"

@@ -246,6 +246,8 @@ if (existsSync(join(root, 'forge', 'SKILL.md'))) {
   const babysit = join(root, 'forge', 'playbooks', 'babysit.md');
   if (existsSync(babysit)) {
     const lines = readFileSync(babysit, 'utf8').split('\n');
+    // A stacked PR's base is another PR's branch, which has no approval rule: without this line it could merge unreviewed.
+    if (!lines.some((l) => l.startsWith('- `baseRefName` is the repo\'s base branch'))) flag(babysit, 1, 'merge-ready conditions need the "- `baseRefName` is the repo\'s base branch" line');
     if (!lines.some((l) => l.trim() === '#### Request deep AI review')) flag(babysit, 1, 'missing "#### Request deep AI review" section');
     const approval = lines.findIndex((l) => l.startsWith('- `reviewDecision` is `APPROVED`'));
     if (approval < 0) flag(babysit, 1, 'merge-ready conditions need the "- `reviewDecision` is `APPROVED`" line');

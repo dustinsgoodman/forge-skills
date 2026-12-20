@@ -34,6 +34,7 @@ Facts, bots, and approval rules for each repo are in `../references/repo-facts.m
    | --- | --- |
    | A stop rule matches | Stop. Tell the user. |
    | A human reviewer asks for work outside the posted plan | Re-plan (below) |
+   | A stacked PR's parent merged or closed, or its branch has commits this one lacks | Stacked PR in `opening-a-pr.md`, steps 3 to 5 |
    | `mergeable` is `CONFLICTING` | Fix the conflict (below) |
    | A check other than an approval check or `Meticulous Tests` failed | Fix the check (below) |
    | Visual diffs on: a Meticulous run forge started has finished and its diffs have no review comment yet | Review the diffs (`../references/meticulous.md`) |
@@ -126,6 +127,7 @@ When a human reviewer asks for work the posted plan does not cover. A bot sugges
 All must be true on one snapshot:
 
 - `state` is `OPEN` and `isDraft` is false
+- `baseRefName` is the repo's base branch. A stacked PR waits for its parent to merge (Stacked PR in `opening-a-pr.md`).
 - `reviewDecision` is `APPROVED`, and `reviews` holds an `APPROVED` review, the latest from its author, by a person other than the PR author that is not the deep AI review's answer. A bot's approval sets `reviewDecision` too, so it never counts here. When the base branch requires no approval, and the review rule found nobody to ask or the user said no review is needed, this condition does not apply, and the merge-ready message says `No approval required by this repo`.
 - An approval check, where the repo has one, concluded `success`
 - Every other check is `SUCCESS`, `NEUTRAL`, or `SKIPPED`, review checks included

@@ -5,11 +5,11 @@ alwaysApply: true
 
 ## Branches and PRs
 
-- Branch from a freshly fetched origin copy of the branch the repo's PRs target (its default branch, unless its docs say otherwise). Bring a branch up to date by merging that freshly fetched origin branch into it: git fetch origin <base> && git merge --no-edit origin/<base>. Merge origin/<base>, never a local copy. Push every change as a new commit with a plain git push.
+- Branch from a freshly fetched origin copy of the branch the repo's PRs target (its default branch, unless its docs say otherwise). Bring a branch up to date by merging that freshly fetched origin branch into it: git fetch origin <base> && git merge --no-edit origin/<base>. Merge origin/<base>, never a local copy. A stacked PR's base is its parent's branch until the parent merges. Push every change as a new commit with a plain git push.
 - Never force-push an open PR's branch. Never rewrite a pushed branch's history: no rebase, amend, squash, or reset of pushed commits.
 - Every change goes through a PR, merged the way the repo merges: squash when it allows it, through the merge queue when it has one. A PR merges only after a human approves it, or the user tells you to merge it in a repo that requires no approval.
 - Never use gh pr create --fill. Fill in the repo's PR template.
-- No stacked PRs. Dependent changes go in one PR, or the second opens after the first merges.
+- Stacked PRs are allowed for dependent changes. Link the parent in the body and merge from the bottom up. Merge a stacked PR only once its base is the repo's base branch, never into its parent's branch.
 - Every commit passes the repo's own format, lint, and unit test commands first.
 - Say so in the same turn if a commit needs --no-verify. Never use it to get past a secret scan.
 - After every merge of the base, run the repo's checks and git grep -nE '^(<<<<<<<|>>>>>>>)( |$)' before pushing.
@@ -18,12 +18,12 @@ alwaysApply: true
 
 Use the format the repo documents or enforces. With none, use this pattern (single line, imperative mood):
 
-`type(scope): short subject describing the change [<TASK-ID>]`
+`type(scope): short subject describing the change`, then ` [<TASK-ID>]` when the work has a task
 
 - **type**: one of the types below.
 - **scope**: the `Commit and PR title scope` setting in forge's user config (`skills/forge/references/user-config.md` in this plugin, overridden by your `forge-config` skill when it sets one). By default it is the package or area changed, as the repo's recent commits spell it, and left out when they use none.
 - **subject**: lowercase after the colon (unless a proper noun); no trailing period; about 50 characters or less; describe what changed, not the process ("add", not "added").
-- **ticket**: `[<TASK-ID>]` at the end, using the task's own ID from its tracker, for example `[ABC-123]` or `[#123]`. If the task ID is unknown, ask for it once. Work with no task has no ticket suffix.
+- **ticket**: optional, per the `Task ID in titles` setting in the same config. By default, work that comes from a tracker task ends with the task's own ID, such as `[ABC-123]` or `[#123]`. Work with no task has no suffix. Ask for an ID, once, only when the repo's recent commits carry them.
 - **body**: say why the change was needed. Keep the Co-authored-by trailer.
 
 Types:
@@ -42,7 +42,8 @@ Types:
 Examples:
 - `feat(inbox): show unread badge on message list [ABC-123]`
 - `fix(composer): prevent duplicate send on double tap [#482]`
+- `docs(readme): add install steps`
 
 **PR titles**
 
-Use the same single-line format as the primary commit when one change dominates. If the PR bundles unrelated work, use the ticket that owns the review, or ask which task ID to use.
+Use the same single-line format as the primary commit when one change dominates. If the PR bundles unrelated work, use the task that owns the review, when there is one.

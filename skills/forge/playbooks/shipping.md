@@ -11,7 +11,7 @@
 4. **Read the result back.** `gh pr view <url> --json state,mergedAt,mergeCommit`. A queued PR or a requested auto-merge is not a merge. If the PR left the queue unmerged, read why. A queue failure counts toward the three-failure stop rule.
 5. **After merge.**
    1. Unsubscribe everything for this PR, timers included.
-   2. If the plan names a PR in this repo that opens after this one, open it now. If a draft waits on this PR, run `../references/deploy-check.md`, then step 4 of "PR waiting on a deploy" in `opening-a-pr.md`.
+   2. If a PR is stacked on this one, run step 4 of "Stacked PR" in `opening-a-pr.md` on it. If the plan names a PR in this repo that opens after this one, open it now. If a draft waits on this PR, run `../references/deploy-check.md`, then step 4 of "PR waiting on a deploy" in `opening-a-pr.md`.
    3. When every PR the plan names has merged, run Move the status to Merged (`../references/task.md`).
    4. Post the internal update on the task with `task-update`: what changed, the merged PR links, who approved, and links to the evidence. No customer email unless the user asked for one in this chat.
    5. Tell the user in one or two sentences, with the PR and task links.

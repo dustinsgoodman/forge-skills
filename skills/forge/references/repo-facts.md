@@ -34,11 +34,11 @@ Run the whole test target of every project you touched, the type check that cove
 ## Branches and commits
 
 - Branch from a freshly fetched origin base: `git fetch origin <base> && git switch -c <branch> origin/<base>`. Use the repo's branch naming. A cloud run uses the branch prefix and suffix its instructions name.
-- Bring a branch up to date by merging the freshly fetched base into it: `git fetch origin <base> && git merge --no-edit origin/<base>`. Merge `origin/<base>`, never a local copy. Push every change as a new commit with a plain `git push`. Where PRs squash-merge, merge commits never reach the base.
+- Bring a branch up to date by merging the freshly fetched base into it: `git fetch origin <base> && git merge --no-edit origin/<base>`. Merge `origin/<base>`, never a local copy. A stacked PR's base is its parent's branch until the parent merges (Stacked PR in `../playbooks/opening-a-pr.md`). Push every change as a new commit with a plain `git push`. Where PRs squash-merge, merge commits never reach the base.
 - After every merge of the base, run the repo's checks and `git grep -nE '^(<<<<<<<|>>>>>>>)( |$)'` before pushing.
 - Never rewrite a pushed branch's history: no force-push, rebase, amend, squash, or reset of pushed commits.
 - Every commit passes the hook. If a commit needs `--no-verify`, say so to the user in the same turn. Never use it to get past a secret scan.
-- Commit and PR title: the format the repo documents or enforces. With none, `type(<scope>): subject [<TASK-ID>]`, with the scope from `user-config.md`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Lowercase subject, imperative, about 50 characters, no trailing period. The body says why. Keep any `Co-authored-by` trailer.
+- Commit and PR title: the format the repo documents or enforces. With none, `type(<scope>): subject`, then ` [<TASK-ID>]` per Task ID in titles, with that setting and the scope from `user-config.md`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Lowercase subject, imperative, about 50 characters, no trailing period. The body says why. Keep any `Co-authored-by` trailer.
 - A title check that fails means the title is wrong. Fix the title, not the check.
 
 ## Repo rules that catch builders

@@ -28,8 +28,9 @@ Everything a human reads — docs, commits, PR bodies, review notes, chat — re
   `[🤖 <User's Name> <role>] ` followed by the content, e.g.
   `[🤖 Sam's Billing Lead] The agent would then write content here.`
   The robot emoji is required in this prefix, an exception to any no-emoji
-  guidance. The user name is the first name of the person the session works
-  for, in possessive form (`Sam's`). The role is `<Project> <domain> <Lead|Developer>`,
+  guidance. The user name is the current user's first name, in possessive
+  form: a name they gave in this chat, else the first word of `git config user.name`.
+  `Sam` is only an example. With no person's name from either, leave it out. The role is `<Project> <domain> <Lead|Developer>`,
   one per session. Under forge, the role is the Agent name and the user name
   is the User name in forge's user config. Never end a message with a
   ` — <role>` or ` - <role>` line. Terminal replies, commits, PR titles and repo files carry none.

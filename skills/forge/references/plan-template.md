@@ -32,7 +32,7 @@ Reproduced: <yes, how | no, because ... | not a bug>
 - Out of scope: <what this change will not touch>
 
 ### PRs
-<One PR: "One PR." Several: one line each, in landing order: `<n>. <repo>: <what it does>. Opens after: <none | PR n merges | PR n opens, draft until PR n is deployed>`.>
+<One PR: "One PR." Several: one line each, in landing order: `<n>. <repo>: <what it does>. Opens after: <none | PR n merges | PR n opens, stacked on PR n | PR n opens, draft until PR n is deployed>`.>
 
 ### Risks
 - <risk>: <how the plan limits it>

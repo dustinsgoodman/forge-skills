@@ -33,7 +33,7 @@ Given a PR reference with the PR not yet in context, draft in one subagent, per 
 
 Work from the real change, not from memory of it.
 
-1. **The task.** In a forge run, the task and plan you hold. Otherwise read the task the title's `[<TASK-ID>]` names, per `../forge/references/task.md`. If that fails, work from the commits and diff, and leave the ID unlinked.
+1. **The task.** In a forge run, the task and plan you hold. Otherwise read the task the title's `[<TASK-ID>]` or the body's task link names, per `../forge/references/task.md`. If that fails, work from the commits and diff, and leave the ID unlinked.
 2. **The template.** The repo's PR template (`../forge/references/repo-facts.md` says where to look). An existing body's headings show the template it opened with.
 3. **The change.** Size it first: `git diff origin/<base>...HEAD --stat`, or `gh pr view <url> --json title,body,files,additions,deletions`. Additions plus deletions set the word budget. Then read the commits and the diff (`git diff origin/<base>...HEAD`, or `gh pr diff <url>`).
 4. **The evidence.** The newest `validate-change` report and its run key, and any check the user or author reports with its outcome.
@@ -75,7 +75,7 @@ The reader has never seen this feature or this area of the codebase. The body sa
 - **Keep** links, trailers, the Preview line, marker blocks, checklists, media, and manual test steps byte for byte, and keep a number, name, or caveat when in doubt. **Cut** anything that changes neither the review nor the record a year out, and fold catch-all sections into Non-obvious implications.
 - **Voice:** `../forge-writing/SKILL.md` and `../forge-unslop/SKILL.md`: result first, active voice, one idea per sentence, the plain word. Sequence is not cause. Label invented examples. Present tense ("Adds", "Stops"). No emoji, ✅ marks, or capitals for emphasis.
 - **A PR body has no attribution prefix** (Attribution prefix on posts in `../forge/references/user-config.md`). Start on the opening and end on the last fact or the preserved trailers. No sign-off line either.
-- **The title** is `type(<scope>): subject [<TASK-ID>]` per `../forge/references/repo-facts.md`, scope from `user-config.md`. On a rewrite, leave it unless asked, and say beside the draft if it no longer covers the scope.
+- **The title** is in the format `../forge/references/repo-facts.md` gives, with its task ID optional. On a rewrite, leave it unless asked, and say beside the draft if it no longer covers the scope.
 
 ## Check the draft
 

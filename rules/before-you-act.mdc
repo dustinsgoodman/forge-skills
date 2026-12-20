@@ -5,7 +5,7 @@ alwaysApply: true
 
 ## Before you act
 
-- Never end a turn without the output of a call you made, backgrounded or not. Report what it returned, or that it failed and how.
+- A turn that did work or claims a result reports the output of a call you made, backgrounded or not: what it returned, or that it failed and how. A question you can answer from this chat needs no call.
 - Name where a long run stops before starting it, then run to that stop point without asking again.
 - Prove it before handing it over: a passing test, a real run, pasted output. If you didn't run it, say so.
 - Every commit passes the repo's own format, lint and unit-test commands first — the ones that repo's docs name, never an alias. Use the repo's built-in hook manager (lefthook, husky, pre-commit) when present.

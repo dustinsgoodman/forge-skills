@@ -21,7 +21,20 @@ Invoked at the end of every playbook that ships code. The rules in `../reference
 
 **Create it** as the poster `../references/github-posting.md` picks, with the base from `../references/repo-facts.md`. That file also says how the evidence block's screenshots reach the body. Open the PR ready for review. The one exception is a PR waiting on a deploy, which opens as a draft (below). Read the PR back with `gh pr view` before you report its state.
 
-**One PR per change, no stacks.** Every PR targets its own repo's base branch. Dependent changes in one repo go in one PR, or the second opens only after the first merges.
+**One PR per change.** A PR targets its repo's base branch unless it is stacked. Changes that do not need each other get separate PRs off the base branch.
+
+**Stacked PR.** A change that needs another open PR's code in the same repo may open before that PR, its parent, merges. Stack it when its review should not wait. Otherwise put both changes in one PR, or open the second after the first merges.
+
+1. Cut the branch from the parent's branch, and create the PR with `--base <parent's branch>`. Link the parent in the body. Until the parent merges, `<base>` in forge's commands means the parent's branch.
+2. It goes through review like any PR, but it is never merge-ready and gets no auto-merge while its base is the parent's branch: that merge would land in the parent, past the base branch's rules. Checks that run only for the base branch are "not run" until step 4. When every other merge-ready condition holds, report `Waiting on its parent: <parent PR link>`.
+3. When the parent's branch gets a push, merge `origin/<parent's branch>` into this one.
+4. When the parent merges, change this PR's base to the repo's base branch (`../references/github-posting.md`) before anyone deletes the parent's branch, and read `baseRefName` back. Then bring it up to date:
+   1. Fetch and merge `origin/<base>`. A squash-merged parent arrives as one commit that duplicates the parent commits already on this branch, so git reports conflicts or doubled changes in the parent's files. Resolve each to the base's version of the parent's lines, keeping only this PR's own edits on top.
+   2. `git diff origin/<base>...HEAD` must show only this PR's changes.
+   3. Rerun the checks and the conflict-marker grep, push, and run a fresh `validate-change`.
+5. If the parent closes without merging, stop and tell the user.
+
+Stacks land from the bottom up. The user's call to merge covers the PRs they name.
 
 **PR waiting on a deploy.** When the plan's Deploy dependency is not none and that change is not deployed yet, as when a frontend needs a backend route, this PR opens as a draft. It stays a draft until the change is live in the environment this PR is proven against, and verified, per `../../validate-change/references/frontend.md`.
 
