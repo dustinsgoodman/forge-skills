@@ -30,8 +30,8 @@ A change on two surfaces gets both lists, plus one check that crosses them.
 
 | Change kind | Checks | Evidence |
 | --- | --- | --- |
-| Bug fix, behavior change, new feature (browser) | Unit, lint, types; browser check; new E2E spec, red then green ×3 | after screenshot |
-| Visual-only bug fix, copy-only, style-only | Unit, lint, types; browser check. No E2E | after screenshot of the changed spot |
+| Bug fix, behavior change, new feature (browser) | Unit, lint, types; browser check; new E2E spec, red then green ×3 | a video of the interaction, per UI evidence |
+| Visual-only bug fix, copy-only, style-only | Unit, lint, types; browser check. No E2E | before and after screenshots of the changed spot, per UI evidence |
 | Refactor | Unit, lint, types; the surface's real check; existing E2E specs that cover the touched code, once | after screenshot or output |
 | Service | Format, lint, types, focused tests; real requests. Async work no request reaches: focused handler tests | response, log line, and control request |
 | CLI, library, config | Format, lint, types, tests; the surface's real check | the command and its output |
@@ -39,6 +39,16 @@ A change on two surfaces gets both lists, plus one check that crosses them.
 In a repo with no E2E suite, the E2E row is "not run: this repo has no E2E suite", and the new test that fails without the change takes its place, red then green. Never add an E2E framework to satisfy this table.
 
 If anything a user can click, type, or see appear changes, it is a behavior change, not visual-only.
+
+## UI evidence
+
+A change users can see needs one of two kinds of media, or both:
+
+- **A static visual change** (style, layout, copy, fonts, contrast): before and after screenshots of the changed spot, at each width and theme the change touches. The before comes from `origin/<base>`.
+- **A behavior or interactive state** (anything clicked, typed, filtered, opened, animated, or loaded later): a video that drives the interaction from start to finish on the real surface. A screenshot of one moment does not prove it.
+- **A change that does both** gets both.
+
+These go in the PR body, per [references/report.md](references/report.md#update-the-pr). A pixel-diff percentage, a CI visual-diff comment, a preview link, or "checked locally" replaces none of them. The repo's own CI checks add to this skill and never stand in for it.
 
 ## Steps
 

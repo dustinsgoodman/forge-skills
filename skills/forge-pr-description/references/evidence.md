@@ -43,7 +43,7 @@ Open Settings > Billing on a workspace with an expired card. The banner shows th
 - **Outcome per line.** Passed, failed, or "not run" with the reason. A check that did not run never reads as passed, and a partial run names what it covered ("2 of 3 runs").
 - **Judge by exit code.** Report the command's exit code and its counts, never a filtered or summarized version of its output.
 - **Name what only CI can prove.** When a file or check cannot run outside CI, say so in its line. That caveat is a reviewer-facing decision.
-- **Show UI changes.** A visual or interaction change gets one screenshot or short video per claim, where it proves the claim, with alt text that says what it shows.
+- **Show UI changes.** A static visual change gets before and after screenshots, and a behavior or interactive change gets a video of the interaction, per `../../validate-change/SKILL.md` (UI evidence). Each has alt text or a caption that says what it shows, and is uploaded into the body, never only linked. A pixel-diff percentage, a CI visual-diff comment, or a preview link is not this media.
 - **One primary number for performance.** The number with its unit, as before -> after ("p95 render 420 ms -> 180 ms"), and a link to the runs. `../../forge-benchmark/SKILL.md` vets the number first.
 - **Link, do not paste.** Long logs, metric tables, run transcripts, and SHA lists go behind a link. Paste only the line that proves the result.
 - **Replace, do not append.** Newer evidence replaces the old in place. Two evidence blocks make the reviewer guess which is current.

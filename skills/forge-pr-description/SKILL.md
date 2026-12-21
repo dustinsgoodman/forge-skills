@@ -89,6 +89,7 @@ Run this on your own draft every time, before anyone sees it. Run it on someone 
 - [ ] Every number, count, and identifier matches the sources, in the source's form ("41 of 42" stays "41 of 42"), and every number keeps its unit ("5s", never a bare "5"). "All" and "every" claim only what you checked.
 - [ ] Every behavior, performance, safety, and test claim has a source, Impact's included. Open questions sit above the draft.
 - [ ] The Test Plan leads with proof, or says `Not verified end to end` in one line. Each line says passed, failed, or "not run" with the reason, and none is a routine check.
+- [ ] A diff that changes what users see has its media in the body: before and after screenshots for a static change, a video for behavior or an interactive state.
 - [ ] Risk says whether a revert undoes the change.
 - [ ] A race, ordering, or locking fix carries one sequence diagram. Every visual replaces prose, and every mermaid label passes the alphabet in `references/diagrams.md`.
 - [ ] Trailers, the Preview line, links, checklists, and marker blocks are byte-intact. The PR body has no attribution prefix.
