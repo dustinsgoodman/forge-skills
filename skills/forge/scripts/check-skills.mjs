@@ -390,5 +390,22 @@ if (existsSync(join(root, 'forge-pr-description', 'SKILL.md')) && existsSync(ope
   flag(openingAPr, 1, 'Title and body must be written with ../../forge-pr-description/SKILL.md');
 }
 
+// UI evidence has two kinds: screenshots for a static change, a video for behavior. Each home that states it keeps both.
+const uiEvidence = [
+  [join(root, 'validate-change', 'SKILL.md'), '## UI evidence'],
+  [join(rulesDir, 'verification.mdc'), 'changes what users see'],
+  [join(root, 'forge-pr-description', 'SKILL.md'), 'changes what users see'],
+  [join(root, 'forge-pr-description', 'references', 'evidence.md'), '**Show UI changes.**'],
+];
+for (const [file, anchor] of uiEvidence) {
+  if (!existsSync(file)) continue;
+  const lines = readFileSync(file, 'utf8').split('\n');
+  const at = lines.findIndex((l) => l.includes(anchor));
+  if (at < 0) { flag(file, 1, `missing the UI evidence rule ("${anchor}")`); continue; }
+  const text = anchor.startsWith('## ') ? lines.slice(at, lines.findIndex((l, i) => i > at && l.startsWith('## ')) >>> 0).join('\n') : lines[at];
+  if (!/before and after screenshots/.test(text)) flag(file, at + 1, 'UI evidence must ask for before and after screenshots for a static change');
+  if (!/\bvideo\b/.test(text)) flag(file, at + 1, 'UI evidence must ask for a video for behavior or an interactive state');
+}
+
 problems.forEach((p) => console.log(p));
 process.exit(problems.length ? 1 : 0);

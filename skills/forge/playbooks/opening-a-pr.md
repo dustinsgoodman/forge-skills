@@ -13,7 +13,7 @@ Invoked at the end of every playbook that ships code. The rules in `../reference
 5. Contract check, when the plan's Contract change is not none: read both sides and confirm the consumer handles every status, error code, and field the provider can send, including the old shape during rollout.
 6. Test grade: each changed behavior has a test that fails without it. Add what is missing before review.
 7. A paid or multi-agent code review only when the plan is high risk. The user's approval of a high-risk plan covers that spend.
-8. A `PASSED` `validate-change` report on the current head, posted to the task as its `QA Evidence` comment. No report, no PR. A `FAILED` report goes back to the build, within validate-change's stop rules. An `INCOMPLETE` report goes to the user with the rows that did not run and why, and Move the status to Blocked while you wait. The user decides. The one exception is a PR waiting on a deploy (below).
+8. A `PASSED` `validate-change` report on the current head, posted to the task as its `QA Evidence` comment. No report, no PR. The repo's own CI checks (visual diffs, smoke tests, accessibility scans) add to this report and never replace it. A `FAILED` report goes back to the build, within validate-change's stop rules. An `INCOMPLETE` report goes to the user with the rows that did not run and why, and Move the status to Blocked while you wait. The user decides. The one exception is a PR waiting on a deploy (below).
 
 **Commits.** Commit liberally while building, in the order that tells the story, each one building on its own. Amend only a commit that is not pushed yet; after that, a fix is a new commit. Each commit message follows the format in `../references/repo-facts.md` and its body says why.
 
